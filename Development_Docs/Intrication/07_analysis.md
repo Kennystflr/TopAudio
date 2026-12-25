@@ -3,7 +3,7 @@
 [Back to the index](README.md)
 
 > **Older radio values.** This draft was written before the last update of the [radio study](radio_study.md), which is right wherever the two differ:
-> the symbol rate is now 0.55 Msym/s and the QPSK code 4/5 (here 0.54 and 3/4), the pod keeps **one** antenna and the emitter has two (here two on the pod),
+> the symbol rate is now 0.55 Msym/s and the QPSK code 4/5 (here 0.54 and 3/4), the emitter has two antennas as well as the pod (D14, D18),
 > and the pod **needs** an equaliser, run on the HSP (here "can probably be dropped"). The pod sensitivity is now simulated at −101.8 dBm in QPSK (here −95 dBm).
 
 First draft of step 7, 25 December 2026: budgets, trade studies and risks, mainly for the pod. No component is chosen yet, so most figures are estimates. Everything here is **Proposed** until reviewed. The calculations are in `CoolPackReceiver/Simulation/step7_python`.

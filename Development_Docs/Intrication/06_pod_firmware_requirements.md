@@ -7,7 +7,7 @@ Firmware (software) requirements for the Intrication pod, derived from the [pod 
 This is step 6 at the firmware level: what the pod's software must do, derived from the system requirements. The [index](README.md) explains the statuses and the check codes (T test, A analysis, D demonstration, I inspection).
 
 - **Source** gives the system requirement, decision (D), section or analysis result each firmware requirement is derived from.
-- Target: **STM32U3B5** (Cortex-M33 at 96 MHz with the HSP accelerator); fixed **1 ms** radio frame; the HSP runs the block signal processing and the CPU runs the control loops, decoding and management. (The schematic still shows an STM32U595 — see "Known mismatches" in the [index](README.md).)
+- Target: **STM32U3B5** (Cortex-M33 at 96 MHz with the HSP accelerator); fixed **1 ms** radio frame; the HSP runs the block signal processing and the CPU runs the control loops, decoding and management.
 - Everything here is **Proposed** until reviewed: it is a first derivation, and no code or board has confirmed it yet.
 
 ## 1. Platform and timing
