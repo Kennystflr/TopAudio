@@ -1,0 +1,35 @@
+# OS
+.DS_Store
+
+# Claude Code local (machine/user-scoped) settings
+.claude/settings.local.json
+
+# Python (venv / build artifacts — never commit these)
+__pycache__/
+*.py[cod]
+*.pyi
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Build output
+build/
+
+# KiCad backups, autosave, lock and cache files
+*-backups/
+*.kicad_*-bak
+*.bak
+*.kicad_prl
+fp-info-cache
+*.lck
+*-autosave-*
+
+# Archive / backup bundles
+*.zip
+
+# Datasheets and large reference PDFs — only the STM32U3B5 is a decided part,
+# so reference datasheets are kept on disk but out of the repo.
+*.pdf
+Development_Docs/Datasheetes/

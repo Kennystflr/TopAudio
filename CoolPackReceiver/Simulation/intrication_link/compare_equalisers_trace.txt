@@ -1,0 +1,30 @@
+QPSK    0 ns at 7.9 dB: none 1.40% | 1pass/side1 21.90% 2pass/side1 1.90% 1pass/side2 88.00% 2pass/side2 22.30% 2pass/side3 90.50%
+QPSK  100 ns at 18.9 dB: none 0.20% | 1pass/side1 0.20% 2pass/side1 0.10% 1pass/side2 0.10% 2pass/side2 0.10% 2pass/side3 0.10%
+QPSK  200 ns at 18.9 dB: none 3.40% | 1pass/side1 1.00% 2pass/side1 0.70% 1pass/side2 1.10% 2pass/side2 0.60% 2pass/side3 0.90%
+QPSK  400 ns at 18.9 dB: none 16.20% | 1pass/side1 4.00% 2pass/side1 3.40% 1pass/side2 4.70% 2pass/side2 2.80% 2pass/side3 4.20%
+QPSK 1000 ns at 18.9 dB: none 77.20% | 1pass/side1 22.60% 2pass/side1 14.00% 1pass/side2 22.10% 2pass/side2 10.40% 2pass/side3 18.40%
+16QAM    0 ns at 13.4 dB: none 1.30% | 1pass/side1 16.30% 2pass/side1 4.70% 1pass/side2 70.80% 2pass/side2 39.60% 2pass/side3 95.80%
+16QAM  100 ns at 24.4 dB: none 2.50% | 1pass/side1 0.10% 2pass/side1 0.10% 1pass/side2 0.10% 2pass/side2 0.10% 2pass/side3 0.10%
+16QAM  200 ns at 24.4 dB: none 14.60% | 1pass/side1 0.90% 2pass/side1 0.90% 1pass/side2 0.90% 2pass/side2 0.60% 2pass/side3 1.40%
+16QAM  400 ns at 24.4 dB: none 65.50% | 1pass/side1 9.70% 2pass/side1 8.10% 1pass/side2 8.70% 2pass/side2 6.80% 2pass/side3 9.70%
+16QAM 1000 ns at 24.4 dB: none 98.90% | 1pass/side1 68.10% 2pass/side1 64.50% 1pass/side2 55.70% 2pass/side2 48.10% 2pass/side3 57.60%
+
+Load on the HSP:
+1 pass(es)
+  window 6 symbols, 12 weights per output:
+    pass 1: products 11.9 % + inverse 15.6 % of the HSP
+    total  27.5 % of the HSP, that is 0.28 ms added to the latency
+2 pass(es)
+  window 6 symbols, 12 weights per output:
+    pass 1: products 11.9 % + inverse 15.6 % of the HSP
+    pass 2: products 39.2 % + inverse 15.6 % of the HSP
+    total  82.3 % of the HSP, that is 0.82 ms added to the latency
+1 pass(es)
+  window 10 symbols, 20 weights per output:
+    pass 1: products 24.2 % + inverse 72.2 % of the HSP
+    total  96.4 % of the HSP, that is 0.96 ms added to the latency
+2 pass(es)
+  window 10 symbols, 20 weights per output:
+    pass 1: products 24.2 % + inverse 72.2 % of the HSP
+    pass 2: products 92.3 % + inverse 72.2 % of the HSP
+    total  260.9 % of the HSP, that is 2.61 ms added to the latency

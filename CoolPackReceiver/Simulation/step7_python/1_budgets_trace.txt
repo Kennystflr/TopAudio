@@ -1,0 +1,47 @@
+--- Free data rate per frame ---
+K=7 T=0.5 ms: symbols 270, info bits 357, audio 336, CRC+header+tail 30, left -9 bits = -18.0 kbit/s
+K=7 T=1.0 ms: symbols 540, info bits 750, audio 672, CRC+header+tail 30, left 48 bits = 48.0 kbit/s
+K=7 T=1.5 ms: symbols 810, info bits 1143, audio 1008, CRC+header+tail 30, left 105 bits = 70.0 kbit/s
+K=7 T=2.0 ms: symbols 1080, info bits 1536, audio 1344, CRC+header+tail 30, left 162 bits = 81.0 kbit/s
+K=5 T=0.5 ms: symbols 270, info bits 357, audio 336, CRC+header+tail 28, left -7 bits = -14.0 kbit/s
+K=5 T=1.0 ms: symbols 540, info bits 750, audio 672, CRC+header+tail 28, left 50 bits = 50.0 kbit/s
+K=5 T=1.5 ms: symbols 810, info bits 1143, audio 1008, CRC+header+tail 28, left 107 bits = 71.3 kbit/s
+K=5 T=2.0 ms: symbols 1080, info bits 1536, audio 1344, CRC+header+tail 28, left 164 bits = 82.0 kbit/s
+--- Latency, 1 ms and 2 ms frames ---
+Emitter ADC filter                 typical 0.35 ms, low-delay 0.15 ms
+Codec, both filter banks           typical 1.00 ms, low-delay 0.70 ms
+Frame filling                      typical 1.00 ms, low-delay 1.00 ms
+Coding and modulation              typical 0.10 ms, low-delay 0.05 ms
+Time on air                        typical 1.00 ms, low-delay 1.00 ms
+Pod filters and block processing   typical 0.40 ms, low-delay 0.30 ms
+Demodulation and decoding          typical 0.50 ms, low-delay 0.50 ms
+Output buffer                      typical 0.25 ms, low-delay 0.20 ms
+DAC filter                         typical 0.35 ms, low-delay 0.15 ms
+1 ms frame: 4.95 / 4.05 ms;  2 ms frame: 6.95 / 6.05 ms
+--- Propagation ---
+100 m: 470 MHz 65.9 dB, 540 MHz 67.1 dB, 608 MHz 68.1 dB
+30 m: 470 MHz 55.4 dB, 540 MHz 56.6 dB, 608 MHz 57.7 dB
+EIRP 19.14 dBm in total, 13.12 dBm per mix; noise -110.7 dBm
+margin  5 dB: lost 27.111 % of the time with 1 antenna, 7.3499 % with the best of 2
+margin 10 dB: lost 9.516 % of the time with 1 antenna, 0.9056 % with the best of 2
+margin 12 dB: lost 6.115 % of the time with 1 antenna, 0.3739 % with the best of 2
+margin 15 dB: lost 3.113 % of the time with 1 antenna, 0.0969 % with the best of 2
+margin 18 dB: lost 1.572 % of the time with 1 antenna, 0.0247 % with the best of 2
+margin 20 dB: lost 0.995 % of the time with 1 antenna, 0.0099 % with the best of 2
+margin 25 dB: lost 0.316 % of the time with 1 antenna, 0.0010 % with the best of 2
+margin 30 dB: lost 0.100 % of the time with 1 antenna, 0.0001 % with the best of 2
+--- Power and battery (per tuner consumption, mW) ---
+headphone amplifier 115 mW
+tuner 587: load 759 mW, battery 893 mW, 6 h = 5.36 Wh, cell 6.70 Wh = 1811 mAh, 14.9 cm3, 4.0 mm thick on 75 x 50 mm, 33 g, charge 6.1 W
+tuner 486: load 658 mW, battery 774 mW, 6 h = 4.65 Wh, cell 5.81 Wh = 1570 mAh, 12.9 cm3, 3.4 mm thick on 75 x 50 mm, 29 g, charge 5.3 W
+tuner 124: load 296 mW, battery 349 mW, 6 h = 2.09 Wh, cell 2.61 Wh = 707 mAh, 5.8 cm3, 1.5 mm thick on 75 x 50 mm, 13 g, charge 2.4 W
+--- Audio output in 16 ohm ---
+100 mW: 1.265 Vrms, 1.79 V peak, 112 mA peak
+47 mW: 0.867 Vrms, 1.23 V peak, 77 mA peak
+40 mW: 0.800 Vrms, 1.13 V peak, 71 mA peak
+10 mW: 0.400 Vrms, 0.57 V peak, 35 mA peak
+noise for 100 dB below 100 mW: 12.6 uVrms
+--- Processor load, share of 96 MHz ---
+K=7: 142 % with equaliser, 119 % without
+K=5: 87 % with equaliser, 64 % without
+symbol 1.85 us

@@ -1,0 +1,270 @@
+INTRICATION LINK MODEL, quality "full", 9.4.0
+
+=== TEST 1: without noise, every frame must be perfect ===
+  QPSK  K=5, 1 antenna(s): 550 symbols, 936 coded bits, 748 info bits -> OK
+  QPSK  K=5, 2 antenna(s): 550 symbols, 936 coded bits, 748 info bits -> OK
+  QPSK  K=7, 1 antenna(s): 550 symbols, 936 coded bits, 748 info bits -> OK
+  QPSK  K=7, 2 antenna(s): 550 symbols, 936 coded bits, 748 info bits -> OK
+  16QAM K=5, 1 antenna(s): 550 symbols, 1872 coded bits, 1248 info bits -> OK
+  16QAM K=5, 2 antenna(s): 550 symbols, 1872 coded bits, 1248 info bits -> OK
+  16QAM K=7, 1 antenna(s): 550 symbols, 1872 coded bits, 1248 info bits -> OK
+  16QAM K=7, 2 antenna(s): 550 symbols, 1872 coded bits, 1248 info bits -> OK
+
+=== TEST 2: symbols wrong before decoding, steady signal, against theory ===
+  QPSK   4.0 dB: simulated 1.099e-01, theory 1.098e-01 -> OK
+  QPSK   7.0 dB: simulated 2.493e-02, theory 2.502e-02 -> OK
+  QPSK  10.0 dB: simulated 1.575e-03, theory 1.565e-03 -> OK
+  16QAM 10.0 dB: simulated 2.221e-01, theory 2.220e-01 -> OK
+  16QAM 13.0 dB: simulated 6.761e-02, theory 6.746e-02 -> OK
+  16QAM 16.0 dB: simulated 7.132e-03, theory 7.152e-03 -> OK
+
+=== TEST 3: same with fading (Rayleigh), one and two emitter antennas ===
+  1 antenna(s) 10.0 dB: simulated 7.975e-02, theory 7.858e-02 -> OK
+  1 antenna(s) 20.0 dB: simulated 9.257e-03, theory 8.977e-03 -> OK
+  2 antenna(s) 10.0 dB: simulated 3.114e-02, theory 3.238e-02 -> OK
+  2 antenna(s) 20.0 dB: simulated 4.770e-04, theory 5.397e-04 -> OK
+
+=== TEST 4: fading of a walking performer against theory ===
+  Doppler shift 2.70 Hz, mean power 1.000 (must be 1)
+  more than 10 dB below average: 9.265 % of the time (theory 9.516 %), 48.2 ms each (theory 49.1 ms) -> OK
+  more than 20 dB below average: 0.971 % of the time (theory 0.995 %), 14.6 ms each (theory 14.8 ms) -> OK
+
+=== TEST 5: link budget by hand ===
+  100 m, body in average direction: -62.3 dBm (by hand -62.3), noise -110.6 dBm, Es/N0 48.3 dB -> OK
+
+=== TEST 6: a lost frame must hold few wrong bits (no catastrophic code) ===
+  QPSK  K=5: 106 lost frames of 1000, 5.9 wrong bits in each on average -> OK
+  QPSK  K=7: 66 lost frames of 1000, 13.5 wrong bits in each on average -> OK
+  16QAM K=5: 59 lost frames of 1000, 4.4 wrong bits in each on average -> OK
+  16QAM K=7: 42 lost frames of 1000, 6.4 wrong bits in each on average -> OK
+
+=== TEST 7: HSP equaliser (real numbers, 32-bit) against complex double precision ===
+  largest difference on a symbol: 1.5e-06 -> OK
+
+ALL TESTS PASSED
+
+=== LINK BUDGET, one sub-carrier ===
+  100 m open air        average direction (ECC 286)       path loss 67.1 dB, received -62.3 dBm, noise -110.6 dBm, Es/N0 48.3 dB
+  100 m open air        study: 15 dB body, 10 dB antenna  path loss 67.1 dB, received -79.0 dBm, noise -110.6 dBm, Es/N0 31.6 dB
+  100 m open air        worst direction (ECC 286)         path loss 67.1 dB, received -86.4 dBm, noise -110.6 dBm, Es/N0 24.2 dB
+  30 m, 10 dB of walls  average direction (ECC 286)       path loss 56.6 dB, received -61.9 dBm, noise -110.6 dBm, Es/N0 48.7 dB
+  30 m, 10 dB of walls  study: 15 dB body, 10 dB antenna  path loss 56.6 dB, received -78.5 dBm, noise -110.6 dBm, Es/N0 32.1 dB
+  30 m, 10 dB of walls  worst direction (ECC 286)         path loss 56.6 dB, received -86.0 dBm, noise -110.6 dBm, Es/N0 24.6 dB
+
+=== LOST FRAMES, STEADY SIGNAL ===
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   5.0 dB |    250 frames,   209 lost | FER 8.36e-01  BER 2.25e-02  symbols wrong before decoding 7.36e-02
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   5.5 dB |    250 frames,   136 lost | FER 5.44e-01  BER 8.14e-03  symbols wrong before decoding 5.87e-02
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   6.0 dB |    500 frames,   153 lost | FER 3.06e-01  BER 2.82e-03  symbols wrong before decoding 4.62e-02
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   6.5 dB |   1000 frames,   110 lost | FER 1.10e-01  BER 9.68e-04  symbols wrong before decoding 3.43e-02
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   7.0 dB |   2750 frames,   102 lost | FER 3.71e-02  BER 2.41e-04  symbols wrong before decoding 2.49e-02
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   7.5 dB |   7250 frames,   102 lost | FER 1.41e-02  BER 7.45e-05  symbols wrong before decoding 1.78e-02
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   8.0 dB |  20000 frames,    99 lost | FER 4.95e-03  BER 2.61e-05  symbols wrong before decoding 1.20e-02
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   8.5 dB |  20000 frames,    26 lost | FER 1.30e-03  BER 7.15e-06  symbols wrong before decoding 7.82e-03
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   9.0 dB |  20000 frames,     6 lost | FER 3.00e-04  BER 1.94e-06  symbols wrong before decoding 4.82e-03
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0   9.5 dB |  20000 frames,     3 lost | FER 1.50e-04  BER 6.02e-07  symbols wrong before decoding 2.79e-03
+  QPSK  K=5 Tx=2 awgn     ideal Es/N0  10.0 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 1.56e-03
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   5.0 dB |    250 frames,   222 lost | FER 8.88e-01  BER 2.59e-02  symbols wrong before decoding 7.92e-02
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   5.5 dB |    250 frames,   164 lost | FER 6.56e-01  BER 1.10e-02  symbols wrong before decoding 6.39e-02
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   6.0 dB |    500 frames,   160 lost | FER 3.20e-01  BER 3.53e-03  symbols wrong before decoding 4.96e-02
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   6.5 dB |    750 frames,   108 lost | FER 1.44e-01  BER 1.18e-03  symbols wrong before decoding 3.88e-02
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   7.0 dB |   1750 frames,   117 lost | FER 6.69e-02  BER 4.43e-04  symbols wrong before decoding 2.83e-02
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   7.5 dB |   4500 frames,   106 lost | FER 2.36e-02  BER 1.28e-04  symbols wrong before decoding 2.03e-02
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   8.0 dB |  11000 frames,   101 lost | FER 9.18e-03  BER 5.24e-05  symbols wrong before decoding 1.41e-02
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   8.5 dB |  20000 frames,    41 lost | FER 2.05e-03  BER 1.02e-05  symbols wrong before decoding 9.37e-03
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   9.0 dB |  20000 frames,    12 lost | FER 6.00e-04  BER 2.67e-06  symbols wrong before decoding 6.01e-03
+  QPSK  K=5 Tx=2 awgn     real  Es/N0   9.5 dB |  20000 frames,     6 lost | FER 3.00e-04  BER 1.47e-06  symbols wrong before decoding 3.63e-03
+  QPSK  K=5 Tx=2 awgn     real  Es/N0  10.0 dB |  20000 frames,     1 lost | FER 5.00e-05  BER 2.01e-07  symbols wrong before decoding 2.07e-03
+  QPSK  K=5 Tx=2 awgn     real  Es/N0  10.5 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 1.12e-03
+  >> QPSK K=5: 1 % lost at 7.7 dB (ideal receiver) or 8.0 dB (real one, 0.3 dB worse). 0.1 % lost at 8.8 dB, that is -101.8 dBm
+  QPSK  K=7 Tx=2 awgn     ideal Es/N0   5.0 dB |    250 frames,   126 lost | FER 5.04e-01  BER 1.96e-02  symbols wrong before decoding 7.35e-02
+  QPSK  K=7 Tx=2 awgn     ideal Es/N0   5.5 dB |    750 frames,   146 lost | FER 1.95e-01  BER 4.09e-03  symbols wrong before decoding 5.90e-02
+  QPSK  K=7 Tx=2 awgn     ideal Es/N0   6.0 dB |   1500 frames,   104 lost | FER 6.93e-02  BER 1.16e-03  symbols wrong before decoding 4.55e-02
+  QPSK  K=7 Tx=2 awgn     ideal Es/N0   6.5 dB |   6000 frames,   101 lost | FER 1.68e-02  BER 2.31e-04  symbols wrong before decoding 3.42e-02
+  QPSK  K=7 Tx=2 awgn     ideal Es/N0   7.0 dB |  20000 frames,    80 lost | FER 4.00e-03  BER 3.70e-05  symbols wrong before decoding 2.49e-02
+  QPSK  K=7 Tx=2 awgn     ideal Es/N0   7.5 dB |  20000 frames,    19 lost | FER 9.50e-04  BER 1.10e-05  symbols wrong before decoding 1.76e-02
+  QPSK  K=7 Tx=2 awgn     ideal Es/N0   8.0 dB |  20000 frames,     6 lost | FER 3.00e-04  BER 1.74e-06  symbols wrong before decoding 1.20e-02
+  QPSK  K=7 Tx=2 awgn     ideal Es/N0   8.5 dB |  20000 frames,     2 lost | FER 1.00e-04  BER 6.02e-07  symbols wrong before decoding 7.81e-03
+  QPSK  K=7 Tx=2 awgn     ideal Es/N0   9.0 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 4.83e-03
+  QPSK  K=7 Tx=2 awgn     real  Es/N0   5.0 dB |    250 frames,   146 lost | FER 5.84e-01  BER 2.50e-02  symbols wrong before decoding 7.95e-02
+  QPSK  K=7 Tx=2 awgn     real  Es/N0   5.5 dB |    500 frames,   162 lost | FER 3.24e-01  BER 8.87e-03  symbols wrong before decoding 6.43e-02
+  QPSK  K=7 Tx=2 awgn     real  Es/N0   6.0 dB |   1250 frames,   125 lost | FER 1.00e-01  BER 1.44e-03  symbols wrong before decoding 4.99e-02
+  QPSK  K=7 Tx=2 awgn     real  Es/N0   6.5 dB |   3750 frames,   106 lost | FER 2.83e-02  BER 3.45e-04  symbols wrong before decoding 3.83e-02
+  QPSK  K=7 Tx=2 awgn     real  Es/N0   7.0 dB |  12750 frames,   101 lost | FER 7.92e-03  BER 7.82e-05  symbols wrong before decoding 2.83e-02
+  QPSK  K=7 Tx=2 awgn     real  Es/N0   7.5 dB |  20000 frames,    32 lost | FER 1.60e-03  BER 1.34e-05  symbols wrong before decoding 2.04e-02
+  QPSK  K=7 Tx=2 awgn     real  Es/N0   8.0 dB |  20000 frames,     7 lost | FER 3.50e-04  BER 2.07e-06  symbols wrong before decoding 1.40e-02
+  QPSK  K=7 Tx=2 awgn     real  Es/N0   8.5 dB |  20000 frames,     1 lost | FER 5.00e-05  BER 1.34e-07  symbols wrong before decoding 9.39e-03
+  QPSK  K=7 Tx=2 awgn     real  Es/N0   9.0 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 5.96e-03
+  >> QPSK K=7: 1 % lost at 6.7 dB (ideal receiver) or 6.9 dB (real one, 0.2 dB worse). 0.1 % lost at 7.7 dB, that is -102.9 dBm
+  16QAM K=5 Tx=2 awgn     ideal Es/N0   9.0 dB |    250 frames,   249 lost | FER 9.96e-01  BER 3.13e-02  symbols wrong before decoding 2.87e-01
+  16QAM K=5 Tx=2 awgn     ideal Es/N0   9.5 dB |    250 frames,   242 lost | FER 9.68e-01  BER 1.69e-02  symbols wrong before decoding 2.53e-01
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  10.0 dB |    250 frames,   196 lost | FER 7.84e-01  BER 6.85e-03  symbols wrong before decoding 2.20e-01
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  10.5 dB |    250 frames,   127 lost | FER 5.08e-01  BER 3.44e-03  symbols wrong before decoding 1.90e-01
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  11.0 dB |    500 frames,   159 lost | FER 3.18e-01  BER 1.57e-03  symbols wrong before decoding 1.63e-01
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  11.5 dB |    750 frames,   126 lost | FER 1.68e-01  BER 6.43e-04  symbols wrong before decoding 1.35e-01
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  12.0 dB |   2000 frames,   117 lost | FER 5.85e-02  BER 1.95e-04  symbols wrong before decoding 1.09e-01
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  12.5 dB |   4000 frames,   105 lost | FER 2.62e-02  BER 8.31e-05  symbols wrong before decoding 8.70e-02
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  13.0 dB |  12750 frames,   101 lost | FER 7.92e-03  BER 2.23e-05  symbols wrong before decoding 6.74e-02
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  13.5 dB |  20000 frames,    46 lost | FER 2.30e-03  BER 5.65e-06  symbols wrong before decoding 5.09e-02
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  14.0 dB |  20000 frames,    13 lost | FER 6.50e-04  BER 1.56e-06  symbols wrong before decoding 3.72e-02
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  14.5 dB |  20000 frames,     8 lost | FER 4.00e-04  BER 9.21e-07  symbols wrong before decoding 2.62e-02
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  15.0 dB |  20000 frames,     1 lost | FER 5.00e-05  BER 1.20e-07  symbols wrong before decoding 1.78e-02
+  16QAM K=5 Tx=2 awgn     ideal Es/N0  15.5 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 1.16e-02
+  16QAM K=5 Tx=2 awgn     real  Es/N0   9.0 dB |    250 frames,   249 lost | FER 9.96e-01  BER 4.21e-02  symbols wrong before decoding 3.01e-01
+  16QAM K=5 Tx=2 awgn     real  Es/N0   9.5 dB |    250 frames,   245 lost | FER 9.80e-01  BER 2.13e-02  symbols wrong before decoding 2.70e-01
+  16QAM K=5 Tx=2 awgn     real  Es/N0  10.0 dB |    250 frames,   222 lost | FER 8.88e-01  BER 1.20e-02  symbols wrong before decoding 2.41e-01
+  16QAM K=5 Tx=2 awgn     real  Es/N0  10.5 dB |    250 frames,   179 lost | FER 7.16e-01  BER 5.72e-03  symbols wrong before decoding 2.07e-01
+  16QAM K=5 Tx=2 awgn     real  Es/N0  11.0 dB |    250 frames,   125 lost | FER 5.00e-01  BER 2.61e-03  symbols wrong before decoding 1.76e-01
+  16QAM K=5 Tx=2 awgn     real  Es/N0  11.5 dB |    500 frames,   111 lost | FER 2.22e-01  BER 9.68e-04  symbols wrong before decoding 1.49e-01
+  16QAM K=5 Tx=2 awgn     real  Es/N0  12.0 dB |   1000 frames,   116 lost | FER 1.16e-01  BER 4.34e-04  symbols wrong before decoding 1.24e-01
+  16QAM K=5 Tx=2 awgn     real  Es/N0  12.5 dB |   2000 frames,   104 lost | FER 5.20e-02  BER 1.75e-04  symbols wrong before decoding 1.01e-01
+  16QAM K=5 Tx=2 awgn     real  Es/N0  13.0 dB |   4750 frames,   102 lost | FER 2.15e-02  BER 6.70e-05  symbols wrong before decoding 8.04e-02
+  16QAM K=5 Tx=2 awgn     real  Es/N0  13.5 dB |  15500 frames,   100 lost | FER 6.45e-03  BER 1.85e-05  symbols wrong before decoding 6.30e-02
+  16QAM K=5 Tx=2 awgn     real  Es/N0  14.0 dB |  20000 frames,    54 lost | FER 2.70e-03  BER 6.97e-06  symbols wrong before decoding 4.77e-02
+  16QAM K=5 Tx=2 awgn     real  Es/N0  14.5 dB |  20000 frames,    16 lost | FER 8.00e-04  BER 1.92e-06  symbols wrong before decoding 3.55e-02
+  16QAM K=5 Tx=2 awgn     real  Es/N0  15.0 dB |  20000 frames,     6 lost | FER 3.00e-04  BER 7.61e-07  symbols wrong before decoding 2.55e-02
+  16QAM K=5 Tx=2 awgn     real  Es/N0  15.5 dB |  20000 frames,     2 lost | FER 1.00e-04  BER 2.40e-07  symbols wrong before decoding 1.78e-02
+  16QAM K=5 Tx=2 awgn     real  Es/N0  16.0 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 1.21e-02
+  >> 16QAM K=5: 1 % lost at 12.9 dB (ideal receiver) or 13.3 dB (real one, 0.4 dB worse). 0.1 % lost at 14.4 dB, that is -96.2 dBm
+  16QAM K=7 Tx=2 awgn     ideal Es/N0   9.0 dB |    250 frames,   211 lost | FER 8.44e-01  BER 2.16e-02  symbols wrong before decoding 2.85e-01
+  16QAM K=7 Tx=2 awgn     ideal Es/N0   9.5 dB |    250 frames,   151 lost | FER 6.04e-01  BER 8.80e-03  symbols wrong before decoding 2.55e-01
+  16QAM K=7 Tx=2 awgn     ideal Es/N0  10.0 dB |    500 frames,   154 lost | FER 3.08e-01  BER 3.08e-03  symbols wrong before decoding 2.20e-01
+  16QAM K=7 Tx=2 awgn     ideal Es/N0  10.5 dB |    750 frames,   107 lost | FER 1.43e-01  BER 1.00e-03  symbols wrong before decoding 1.92e-01
+  16QAM K=7 Tx=2 awgn     ideal Es/N0  11.0 dB |   2750 frames,   108 lost | FER 3.93e-02  BER 2.44e-04  symbols wrong before decoding 1.62e-01
+  16QAM K=7 Tx=2 awgn     ideal Es/N0  11.5 dB |   8250 frames,   100 lost | FER 1.21e-02  BER 6.10e-05  symbols wrong before decoding 1.34e-01
+  16QAM K=7 Tx=2 awgn     ideal Es/N0  12.0 dB |  20000 frames,    54 lost | FER 2.70e-03  BER 1.21e-05  symbols wrong before decoding 1.09e-01
+  16QAM K=7 Tx=2 awgn     ideal Es/N0  12.5 dB |  20000 frames,    16 lost | FER 8.00e-04  BER 3.00e-06  symbols wrong before decoding 8.70e-02
+  16QAM K=7 Tx=2 awgn     ideal Es/N0  13.0 dB |  20000 frames,     4 lost | FER 2.00e-04  BER 8.81e-07  symbols wrong before decoding 6.74e-02
+  16QAM K=7 Tx=2 awgn     ideal Es/N0  13.5 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 5.09e-02
+  16QAM K=7 Tx=2 awgn     real  Es/N0   9.0 dB |    250 frames,   236 lost | FER 9.44e-01  BER 3.93e-02  symbols wrong before decoding 3.02e-01
+  16QAM K=7 Tx=2 awgn     real  Es/N0   9.5 dB |    250 frames,   169 lost | FER 6.76e-01  BER 1.42e-02  symbols wrong before decoding 2.71e-01
+  16QAM K=7 Tx=2 awgn     real  Es/N0  10.0 dB |    250 frames,   118 lost | FER 4.72e-01  BER 5.71e-03  symbols wrong before decoding 2.38e-01
+  16QAM K=7 Tx=2 awgn     real  Es/N0  10.5 dB |    500 frames,   110 lost | FER 2.20e-01  BER 1.78e-03  symbols wrong before decoding 2.07e-01
+  16QAM K=7 Tx=2 awgn     real  Es/N0  11.0 dB |   1250 frames,   104 lost | FER 8.32e-02  BER 5.12e-04  symbols wrong before decoding 1.77e-01
+  16QAM K=7 Tx=2 awgn     real  Es/N0  11.5 dB |   4000 frames,   101 lost | FER 2.53e-02  BER 1.46e-04  symbols wrong before decoding 1.50e-01
+  16QAM K=7 Tx=2 awgn     real  Es/N0  12.0 dB |  14250 frames,   102 lost | FER 7.16e-03  BER 2.86e-05  symbols wrong before decoding 1.24e-01
+  16QAM K=7 Tx=2 awgn     real  Es/N0  12.5 dB |  20000 frames,    39 lost | FER 1.95e-03  BER 7.09e-06  symbols wrong before decoding 1.01e-01
+  16QAM K=7 Tx=2 awgn     real  Es/N0  13.0 dB |  20000 frames,    10 lost | FER 5.00e-04  BER 1.44e-06  symbols wrong before decoding 8.07e-02
+  16QAM K=7 Tx=2 awgn     real  Es/N0  13.5 dB |  20000 frames,     4 lost | FER 2.00e-04  BER 5.61e-07  symbols wrong before decoding 6.28e-02
+  16QAM K=7 Tx=2 awgn     real  Es/N0  14.0 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 4.79e-02
+  >> 16QAM K=7: 1 % lost at 11.6 dB (ideal receiver) or 11.9 dB (real one, 0.3 dB worse). 0.1 % lost at 12.7 dB, that is -97.9 dBm
+
+=== LOST FRAMES WITH FADING, one or two emitter antennas (K = 5) ===
+  QPSK  K=5 Tx=1 rayleigh real  Es/N0  10.0 dB |    500 frames,   153 lost | FER 3.06e-01  BER 8.20e-02  symbols wrong before decoding 8.31e-02
+  QPSK  K=5 Tx=1 rayleigh real  Es/N0  15.0 dB |   1000 frames,   105 lost | FER 1.05e-01  BER 2.70e-02  symbols wrong before decoding 2.84e-02
+  QPSK  K=5 Tx=1 rayleigh real  Es/N0  20.0 dB |   3000 frames,   106 lost | FER 3.53e-02  BER 1.05e-02  symbols wrong before decoding 1.11e-02
+  QPSK  K=5 Tx=1 rayleigh real  Es/N0  25.0 dB |   8500 frames,   101 lost | FER 1.19e-02  BER 3.10e-03  symbols wrong before decoding 3.52e-03
+  QPSK  K=5 Tx=1 rayleigh real  Es/N0  30.0 dB |  20000 frames,    79 lost | FER 3.95e-03  BER 8.93e-04  symbols wrong before decoding 9.97e-04
+  QPSK  K=5 Tx=1 rayleigh real  Es/N0  35.0 dB |  20000 frames,    21 lost | FER 1.05e-03  BER 2.43e-04  symbols wrong before decoding 2.89e-04
+  QPSK  K=5 Tx=1 rayleigh real  Es/N0  40.0 dB |  20000 frames,     5 lost | FER 2.50e-04  BER 1.01e-04  symbols wrong before decoding 1.05e-04
+  QPSK  K=5 Tx=2 rayleigh real  Es/N0  10.0 dB |    750 frames,   134 lost | FER 1.79e-01  BER 2.73e-02  symbols wrong before decoding 3.34e-02
+  QPSK  K=5 Tx=2 rayleigh real  Es/N0  15.0 dB |   4000 frames,   111 lost | FER 2.78e-02  BER 4.46e-03  symbols wrong before decoding 5.55e-03
+  QPSK  K=5 Tx=2 rayleigh real  Es/N0  20.0 dB |  20000 frames,    53 lost | FER 2.65e-03  BER 3.99e-04  symbols wrong before decoding 5.68e-04
+  QPSK  K=5 Tx=2 rayleigh real  Es/N0  25.0 dB |  20000 frames,     5 lost | FER 2.50e-04  BER 1.58e-05  symbols wrong before decoding 5.01e-05
+  QPSK  K=5 Tx=2 rayleigh real  Es/N0  30.0 dB |  20000 frames,     1 lost | FER 5.00e-05  BER 1.14e-06  symbols wrong before decoding 7.69e-06
+  QPSK  K=5 Tx=2 rayleigh real  Es/N0  35.0 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 0.00e+00
+  16QAM K=5 Tx=1 rayleigh real  Es/N0  10.0 dB |    250 frames,   168 lost | FER 6.72e-01  BER 1.88e-01  symbols wrong before decoding 3.83e-01
+  16QAM K=5 Tx=1 rayleigh real  Es/N0  15.0 dB |    500 frames,   156 lost | FER 3.12e-01  BER 6.01e-02  symbols wrong before decoding 1.61e-01
+  16QAM K=5 Tx=1 rayleigh real  Es/N0  20.0 dB |   1000 frames,   110 lost | FER 1.10e-01  BER 2.14e-02  symbols wrong before decoding 6.21e-02
+  16QAM K=5 Tx=1 rayleigh real  Es/N0  25.0 dB |   2750 frames,   109 lost | FER 3.96e-02  BER 7.27e-03  symbols wrong before decoding 2.18e-02
+  16QAM K=5 Tx=1 rayleigh real  Es/N0  30.0 dB |   8250 frames,   101 lost | FER 1.22e-02  BER 1.89e-03  symbols wrong before decoding 6.30e-03
+  16QAM K=5 Tx=1 rayleigh real  Es/N0  35.0 dB |  20000 frames,    89 lost | FER 4.45e-03  BER 7.13e-04  symbols wrong before decoding 2.31e-03
+  16QAM K=5 Tx=1 rayleigh real  Es/N0  40.0 dB |  20000 frames,    31 lost | FER 1.55e-03  BER 2.90e-04  symbols wrong before decoding 7.56e-04
+  16QAM K=5 Tx=2 rayleigh real  Es/N0  10.0 dB |    250 frames,   173 lost | FER 6.92e-01  BER 1.21e-01  symbols wrong before decoding 3.11e-01
+  16QAM K=5 Tx=2 rayleigh real  Es/N0  15.0 dB |    500 frames,   101 lost | FER 2.02e-01  BER 2.01e-02  symbols wrong before decoding 1.02e-01
+  16QAM K=5 Tx=2 rayleigh real  Es/N0  20.0 dB |   3000 frames,   104 lost | FER 3.47e-02  BER 3.26e-03  symbols wrong before decoding 2.01e-02
+  16QAM K=5 Tx=2 rayleigh real  Es/N0  25.0 dB |  20000 frames,    71 lost | FER 3.55e-03  BER 2.38e-04  symbols wrong before decoding 2.38e-03
+  16QAM K=5 Tx=2 rayleigh real  Es/N0  30.0 dB |  20000 frames,     7 lost | FER 3.50e-04  BER 1.38e-05  symbols wrong before decoding 2.31e-04
+  16QAM K=5 Tx=2 rayleigh real  Es/N0  35.0 dB |  20000 frames,     1 lost | FER 5.00e-05  BER 1.90e-05  symbols wrong before decoding 5.05e-05
+  16QAM K=5 Tx=2 rayleigh real  Es/N0  40.0 dB |  20000 frames,     0 lost | FER 0.00e+00  BER 0.00e+00  symbols wrong before decoding 1.07e-07
+
+=== WAVEFORMS: error added by each imperfection (16-QAM, no noise, median frame) ===
+  filters and neighbouring sub-carriers only: EVM 1.1 %
+  + pa     : EVM 3.4 %
+  + echoes : EVM 10.0 %
+  + image  : EVM 2.1 %
+  + adc    : EVM 1.1 %
+  + timing : EVM 4.8 %
+  + cfo    : EVM 1.1 %
+  all together without echoes: EVM 6.2 % (target of the study: 5 %), signal peaks 9.3 dB above average
+
+=== CHECK: complete waveform against the fast model, no echoes ===
+  QPSK  at 8.0 dB: waveform loses 0.80 % of the frames, fast model 1.00 %
+  16QAM at 13.3 dB: waveform loses 1.17 % of the frames, fast model 1.00 %
+
+=== ECHOES: frames lost although the signal is 10 dB above the limit (K = 5) ===
+  "chosen": for each frame the pod keeps the equaliser only if it does better on the known symbols.
+  QPSK  Tx=1 echo spread    0 ns:   0.00 % lost without equaliser,   0.00 % with,   0.00 % chosen
+  QPSK  Tx=1 echo spread   50 ns:   1.00 % lost without equaliser,   0.30 % with,   0.30 % chosen
+  QPSK  Tx=1 echo spread  100 ns:   4.20 % lost without equaliser,   1.10 % with,   1.10 % chosen
+  QPSK  Tx=1 echo spread  200 ns:   9.90 % lost without equaliser,   3.23 % with,   3.23 % chosen
+  QPSK  Tx=1 echo spread  400 ns:  21.67 % lost without equaliser,   6.50 % with,   6.50 % chosen
+  QPSK  Tx=1 echo spread 1000 ns:  58.97 % lost without equaliser,   5.17 % with,   5.17 % chosen
+  QPSK  Tx=2 echo spread    0 ns:   0.00 % lost without equaliser,   0.00 % with,   0.00 % chosen
+  QPSK  Tx=2 echo spread   50 ns:   0.00 % lost without equaliser,   0.00 % with,   0.00 % chosen
+  QPSK  Tx=2 echo spread  100 ns:   0.30 % lost without equaliser,   0.10 % with,   0.10 % chosen
+  QPSK  Tx=2 echo spread  200 ns:   1.83 % lost without equaliser,   0.53 % with,   0.53 % chosen
+  QPSK  Tx=2 echo spread  400 ns:  14.37 % lost without equaliser,   3.63 % with,   3.63 % chosen
+  QPSK  Tx=2 echo spread 1000 ns:  72.90 % lost without equaliser,  22.13 % with,  22.13 % chosen
+  16QAM Tx=1 echo spread    0 ns:   0.00 % lost without equaliser,   0.00 % with,   0.00 % chosen
+  16QAM Tx=1 echo spread   50 ns:   3.90 % lost without equaliser,   0.67 % with,   0.67 % chosen
+  16QAM Tx=1 echo spread  100 ns:   8.13 % lost without equaliser,   1.80 % with,   1.80 % chosen
+  16QAM Tx=1 echo spread  200 ns:  21.33 % lost without equaliser,   5.50 % with,   5.50 % chosen
+  16QAM Tx=1 echo spread  400 ns:  54.43 % lost without equaliser,  15.00 % with,  15.00 % chosen
+  16QAM Tx=1 echo spread 1000 ns:  93.70 % lost without equaliser,  49.10 % with,  49.10 % chosen
+  16QAM Tx=2 echo spread    0 ns:   0.00 % lost without equaliser,   0.00 % with,   0.00 % chosen
+  16QAM Tx=2 echo spread   50 ns:   0.30 % lost without equaliser,   0.03 % with,   0.03 % chosen
+  16QAM Tx=2 echo spread  100 ns:   2.17 % lost without equaliser,   0.20 % with,   0.20 % chosen
+  16QAM Tx=2 echo spread  200 ns:  14.37 % lost without equaliser,   1.57 % with,   1.57 % chosen
+  16QAM Tx=2 echo spread  400 ns:  62.80 % lost without equaliser,   9.00 % with,   9.00 % chosen
+  16QAM Tx=2 echo spread 1000 ns:  99.17 % lost without equaliser,  65.07 % with,  65.07 % chosen
+  Weak signal, no echoes (level where the plain receiver loses 1 %): the equaliser costs something
+  QPSK    0.83 % lost without equaliser,  20.93 % with,   3.33 % chosen
+  16QAM   1.23 % lost without equaliser,  15.60 % with,   1.63 % chosen
+  Does more power help? 16-QAM, two antennas, 200 ns of echoes:
+   5 dB above the limit:  16.63 % lost without equaliser,   1.97 % with,   1.97 % chosen
+  10 dB above the limit:  14.60 % lost without equaliser,   1.37 % with,   1.37 % chosen
+  20 dB above the limit:  12.90 % lost without equaliser,   0.87 % with,   0.87 % chosen
+  30 dB above the limit:  14.30 % lost without equaliser,   1.33 % with,   1.33 % chosen
+
+=== EQUALISER ON THE HSP: estimated load ===
+  window 6 symbols, 12 weights per output:
+    pass 1: products 11.9 % + inverse 15.6 % of the HSP
+    total  27.5 % of the HSP, that is 0.28 ms added to the latency
+
+=== A 30-MINUTE SHOW (test of LNK-2 and LNK-3), performer walking, K = 5 ===
+  Fades only: the distortion by echoes seen above comes on top.
+  place                  body                               mode  Tx  fading      margin      cuts   silence   longest
+  100 m open air         average direction (ECC 286)        QPSK  1   echoes     39.5 dB        82    0.47 s     11 ms
+  100 m open air         average direction (ECC 286)        QPSK  1   direct     39.5 dB         6    0.04 s     13 ms
+  100 m open air         average direction (ECC 286)        QPSK  2   echoes     39.5 dB         0    0.00 s      0 ms
+  100 m open air         average direction (ECC 286)        QPSK  2   direct     39.5 dB         0    0.00 s      0 ms
+  100 m open air         average direction (ECC 286)        16QAM 1   echoes     33.9 dB       192    1.32 s     13 ms
+  100 m open air         average direction (ECC 286)        16QAM 1   direct     33.9 dB        23    0.14 s     10 ms
+  100 m open air         average direction (ECC 286)        16QAM 2   echoes     33.9 dB         0    0.00 s      0 ms
+  100 m open air         average direction (ECC 286)        16QAM 2   direct     33.9 dB         0    0.00 s      0 ms
+  100 m open air         study: 15 dB body, 10 dB antenna   QPSK  1   echoes     22.8 dB       646    7.70 s     83 ms
+  100 m open air         study: 15 dB body, 10 dB antenna   QPSK  1   direct     22.8 dB        81    0.76 s     17 ms
+  100 m open air         study: 15 dB body, 10 dB antenna   QPSK  2   echoes     22.8 dB         7    0.06 s     13 ms
+  100 m open air         study: 15 dB body, 10 dB antenna   QPSK  2   direct     22.8 dB         0    0.00 s      0 ms
+  100 m open air         study: 15 dB body, 10 dB antenna   16QAM 1   echoes     17.2 dB      1476   23.66 s    111 ms
+  100 m open air         study: 15 dB body, 10 dB antenna   16QAM 1   direct     17.2 dB       158    2.78 s     94 ms
+  100 m open air         study: 15 dB body, 10 dB antenna   16QAM 2   echoes     17.2 dB        45    0.43 s     28 ms
+  100 m open air         study: 15 dB body, 10 dB antenna   16QAM 2   direct     17.2 dB         0    0.00 s      0 ms
+  100 m open air         worst direction (ECC 286)          QPSK  1   echoes     15.4 dB      1887   37.15 s    149 ms
+  100 m open air         worst direction (ECC 286)          QPSK  1   direct     15.4 dB       203    2.88 s     34 ms
+  100 m open air         worst direction (ECC 286)          QPSK  2   echoes     15.4 dB       100    1.32 s     47 ms
+  100 m open air         worst direction (ECC 286)          QPSK  2   direct     15.4 dB         3    0.02 s     10 ms
+  100 m open air         worst direction (ECC 286)          16QAM 1   echoes      9.8 dB      4549  110.88 s    329 ms
+  100 m open air         worst direction (ECC 286)          16QAM 1   direct      9.8 dB       976   17.12 s     71 ms
+  100 m open air         worst direction (ECC 286)          16QAM 2   echoes      9.8 dB       951   13.62 s     76 ms
+  100 m open air         worst direction (ECC 286)          16QAM 2   direct      9.8 dB        20    0.27 s     46 ms
+  30 m, 10 dB of walls   worst direction (ECC 286)          QPSK  1   echoes     15.8 dB      1723   31.94 s    129 ms
+  30 m, 10 dB of walls   worst direction (ECC 286)          QPSK  1   direct     15.8 dB       191    3.42 s     54 ms
+  30 m, 10 dB of walls   worst direction (ECC 286)          QPSK  2   echoes     15.8 dB        78    0.98 s     81 ms
+  30 m, 10 dB of walls   worst direction (ECC 286)          QPSK  2   direct     15.8 dB         0    0.00 s      0 ms
+  30 m, 10 dB of walls   worst direction (ECC 286)          16QAM 1   echoes     10.2 dB      4224   99.31 s    300 ms
+  30 m, 10 dB of walls   worst direction (ECC 286)          16QAM 1   direct     10.2 dB       650   13.64 s    157 ms
+  30 m, 10 dB of walls   worst direction (ECC 286)          16QAM 2   echoes     10.2 dB       728   10.62 s     98 ms
+  30 m, 10 dB of walls   worst direction (ECC 286)          16QAM 2   direct     10.2 dB        28    0.32 s     56 ms
+
+Done. Figures and trace.txt are in this folder.
